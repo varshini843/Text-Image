@@ -1,29 +1,131 @@
-# Repository Guidelines
+# LUMORA – AI Document Processing & Summarization System
 
-## Project Structure & Module Organization
-This is a Streamlit-based document processing and Q&A application named **LUMORA**. The project is organized into a main application entry point and a dedicated processing module.
+LUMORA is an AI-powered document processing application built with Streamlit that enables users to upload documents and images, extract text, generate summaries, and ask questions based on the uploaded content. The application combines OCR and Large Language Models to provide an intelligent document interaction experience.
 
-- **`.\app.py`**: The primary entry point for the Streamlit application. It manages session state, UI layout, and orchestrates the document processing workflow.
-- **`.\processing\`**: Contains specialized modules for handling different file types and AI-driven tasks.
-    - **`.\processing\pdf_processor.py`**: Extracts text from PDF files using `PyMuPDF`.
-    - **`.\processing\docx_processor.py`**, **`.\processing\excel_processor.py`**, **`.\processing\ppt_processor.py`**: Handle text extraction for DOCX, XLSX, and PPTX formats.
-    - **`.\processing\ocr_processor.py`**: Implements OCR using `Tesseract` for local extraction and `Groq Vision API` for advanced visual analysis and layout understanding.
-    - **`.\processing\summarizer.py`**: Logic for generating document summaries.
-    - **`.\processing\qa_engine.py`**: Core engine for answering questions based on processed sources.
-    - **`.\processing\studio_engine.py`**: Manages advanced tools and integrations.
-- **`.\styles\`**: Contains **`.\styles\main.css`** for custom application styling.
+---
 
-## Build, Test, and Development Commands
-The application is built using Streamlit and requires several external libraries for document processing (e.g., `PyMuPDF`, `pytesseract`, `opencv-python`, `groq`).
+## Features
 
-- **Run Application**: `streamlit run app.py`
+- Upload and process PDF, DOCX, PPTX, XLSX, TXT, and image files
+- Extract text from documents and scanned images
+- OCR support using Tesseract
+- AI-powered document summarization
+- Ask questions based on uploaded documents
+- Interactive and user-friendly Streamlit interface
+- Support for multiple document formats
 
-*Note: No formal build system or automated test suite is currently configured for this repository.*
+---
 
-## Coding Style & Naming Conventions
-- **Naming**: Follow standard Python `snake_case` for functions and variable names.
-- **Organization**: Logic is strictly separated into the `.\processing\` directory to keep `.\app.py` focused on UI and state management.
-- **Environment**: API keys (like Groq) are currently hardcoded in modules (e.g., `.\processing\ocr_processor.py`), but should ideally be moved to environment variables or Streamlit secrets.
+## Tech Stack
 
-## Testing Guidelines
-There are currently no automated tests in this repository. Manual verification via the Streamlit interface is the primary testing method.
+- Python
+- Streamlit
+- Groq API
+- PyMuPDF
+- pytesseract
+- OpenCV
+- python-docx
+- pandas
+- CSS
+
+---
+
+## Project Structure
+
+```
+LUMORA
+│── app.py
+│── styles/
+│     └── main.css
+│── processing/
+│     ├── pdf_processor.py
+│     ├── docx_processor.py
+│     ├── excel_processor.py
+│     ├── ppt_processor.py
+│     ├── ocr_processor.py
+│     ├── summarizer.py
+│     ├── qa_engine.py
+│     └── studio_engine.py
+│── requirements.txt
+│── README.md
+```
+
+---
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/varshini843/Text-Image.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd Text-Image
+```
+
+Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the application:
+
+```bash
+streamlit run app.py
+```
+
+---
+
+## Environment Variables
+
+Create a `.env` file in the project directory and add your Groq API key:
+
+```env
+GROQ_API_KEY=your_api_key_here
+```
+
+---
+
+## Workflow
+
+1. Upload one or more supported documents or images.
+2. The application extracts text using document parsers and OCR.
+3. The extracted content is processed and summarized.
+4. Users can ask questions related to the uploaded documents.
+5. Responses are generated using the Groq Large Language Model.
+
+---
+
+## Supported File Formats
+
+- PDF
+- DOCX
+- PPTX
+- XLSX
+- TXT
+- PNG
+- JPG
+- JPEG
+
+---
+
+## Future Enhancements
+
+- Multi-language document support
+- Voice-based interaction
+- Cloud deployment
+- Chat history
+- Vector database integration
+- Advanced document analytics
+
+---
+
+## Author
+
+**Varshini G**
+
+B.Tech – Computer Science and Business Systems (CSBS)
