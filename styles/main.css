@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+    background: #050816;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* APP */
+.stApp {
+    background:
+    radial-gradient(circle at top left, rgba(168,85,247,0.18), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(59,130,246,0.14), transparent 25%),
+    linear-gradient(135deg, #050816 0%, #070b1d 100%);
+    min-height: 100vh;
+    position: relative;
+}
+
+header, footer, #MainMenu {
+    visibility: hidden;
+}
+
+.block-container {
+    padding-top: 1rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    max-width: 100%;
+}
+
+/* PANEL TITLES */
+.panel-title {
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    color: white;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+    opacity: 0.9;
+}
+
+/* SOURCES */
+.sources-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.source-chip {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px 16px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.source-chip:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(4px);
+}
+
+.source-icon {
+    margin-right: 12px;
+    font-size: 1.2em;
+}
+
+.source-name {
+    font-size: 0.9em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0.8;
+}
+
+/* WELCOME SCREEN */
+.welcome-screen {
+    text-align: center;
+    padding-top: 80px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.welcome-screen h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #fff, #d8b4fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.welcome-screen p {
+    color: rgba(255,255,255,0.6);
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.welcome-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.welcome-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.welcome-card:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(168,85,247,0.4);
+}
+
+/* CHAT MESSAGES */
+.chat-msg {
+    padding: 20px;
+    border-radius: 24px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+    max-width: 85%;
+}
+
+.user-msg {
+    background: rgba(168, 85, 247, 0.15);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+}
+
+.ai-msg {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-right: auto;
+    border-bottom-left-radius: 4px;
+}
+
+.ai-msg h1, .ai-msg h2, .ai-msg h3 {
+    margin-top: 1.2em !important;
+    margin-bottom: 0.6em !important;
+    color: #d8b4fe !important;
+    font-family: 'Space Grotesk', sans-serif !important;
+}
+
+.ai-msg p {
+    margin-bottom: 1em !important;
+}
+
+.ai-msg ul, .ai-msg ol {
+    margin-bottom: 1em !important;
+}
+
+/* STUDIO TOOLS */
+div.stButton > button {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 18px !important;
+    border-radius: 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    color: white !important;
+    text-align: left !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    height: auto !important;
+}
+
+div.stButton > button:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    transform: translateY(-4px) scale(1.02) !important;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+div.stButton > button:active {
+    transform: scale(0.98) !important;
+}
+
+/* STREAMLIT OVERRIDES */
+[data-testid="stExpander"] {
+    background: transparent !important;
+    border: none !important;
+}
+
+[data-testid="stExpander"] > div:first-child {
+    background: rgba(255,255,255,0.05) !important;
+    border-radius: 16px !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+[data-testid="stChatInput"] {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 24px !important;
+    padding: 10px !important;
+    backdrop-filter: blur(10px);
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+}
